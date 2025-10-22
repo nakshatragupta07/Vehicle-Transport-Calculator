@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="VTC - Calculate vehicle travel time and fuel consumption" />
+    <title>VTC - Vehicle Transport Calculator</title>
+    <link rel="stylesheet" type="text/css" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Vehicle Transport Calculator</h1>
+    </header>
+
+    <div class="site-view">
+      <main>
+        <section class="converter">
+          <h2>Calculate Travel Time & Fuel</h2>
+
+          <div class="controls">
+            <div class="control-row">
+              <label for="distInp">Distance (km)</label>
+              <input type="number" id="distInp" min="0" step="0.1" placeholder="Enter distance in km" aria-label="Distance in kilometers" />
+            </div>
+
+            <div class="control-row">
+              <label for="vSel">Select Vehicle</label>
+              <select id="vSel" aria-label="Choose a vehicle type"></select>
+            </div>
+
+            <div class="control-row">
+              <button id="calcBtn" class="btn primary" aria-label="Calculate travel metrics">Calculate</button>
+            </div>
+          </div>
+
+          <div id="msgBox" class="messages" aria-live="polite"></div>
+          <div id="primRes" class="card result-card" hidden></div>
+
+          <div class="comparison">
+            <h3>All Vehicle Comparison</h3>
+            <div class="table-wrap">
+              <table id="cmpTbl" class="data-table">
+                <thead>
+                  <tr>
+                    <th>Vehicle</th>
+                    <th>Top Speed<br/>(km/h)</th>
+                    <th>Efficiency<br/>(km/L)</th>
+                    <th>Tank<br/>(L)</th>
+                    <th>Max Range<br/>(km)</th>
+                    <th>Time</th>
+                    <th>Fuel</th>
+                    <th>Range Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/js/transport.js" defer></script>
+  </body>
+</html>
